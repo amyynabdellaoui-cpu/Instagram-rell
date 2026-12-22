@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="aeb-Latn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Lik enti bark 💖</title>
+<meta name="claude:search" content="A romantic profile page in Tunisian Arabic with a heart made of glowing particles, a typed love message, an envelope letter that opens and Instagram buttons. Tap anywhere to release floating hearts.">
+<link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Quicksand:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#1b0626;--bg2:#4a0d45;--rose:#ff4d8d;--peach:#ffc6a8;--ink:#fff3f7;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box;margin:0}
+html{background:var(--bg)}
+body{font-family:Quicksand,system-ui,sans-serif;color:var(--ink);background:radial-gradient(circle at 50% 15%,var(--bg2),var(--bg) 65%);min-height:100%;text-align:center;overflow-x:hidden}
+canvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
+main{position:relative;max-width:460px;margin:auto;padding:24px 20px 60px}
+#heart{height:330px}
+h1{font:400 clamp(2.2rem,11vw,3.3rem)/1.4 Pacifico,cursive;background:linear-gradient(90deg,var(--peach),var(--rose),var(--peach));background-size:200%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 4s linear infinite}
+@keyframes shine{to{background-position:200%}}
+#type{min-height:6.5em;line-height:1.6;font-size:1.1rem;margin:16px 0}
+button,a.btn{display:block;width:100%;padding:16px;margin-top:14px;border-radius:40px;border:1px solid var(--rose);font:700 1.05rem Quicksand,system-ui,sans-serif;color:var(--ink);background:rgba(255,77,141,.14);text-decoration:none;cursor:pointer}
+a.her,button{background:var(--rose);color:#2a0620;animation:beat 1.6s infinite}
+@keyframes beat{15%{transform:scale(1.045)}30%{transform:scale(1)}}
+#letter{max-height:0;overflow:hidden;opacity:0;transition:max-height 1s,opacity 1s}
+#letter.open{max-height:700px;opacity:1}
+#letter p{margin-top:16px;padding:24px 20px;background:var(--ink);color:#4a0d45;border-radius:8px;line-height:1.8;box-shadow:0 0 40px var(--rose)}
+h2{font:400 1.7rem Pacifico,cursive;margin-top:46px;color:var(--peach)}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<main>
+<div id="heart"></div>
+<h1>N7ebek barcha barcha</h1>
+<p id="type"></p>
+<button id="open">💌 7ell el jweb</button>
+<div id="letter"><p>Ya a7la 7aja fi denyti,<br>men nhar li 3raftek, el ayyem walat 3andha toum akher. Dho7ktek tbaddel mzeji, w klmtek tnasini fi ta3b lkol. Ma n7ebech nwa3dek b denya kemla, ama nwa3dek elli dima bech nsma3ek, n7tarmek w nfar7ek.<br>Enti mouch bark tofla n7ebha, enti el far7a mte3i ❤️</p></div>
+<h2>Ana w enti</h2>
+<a class="btn her" href="https://www.instagram.com/urrs_9sayra_1?hvrq=MWx2Zjdyanhuc3NmcA==" target="_blank" rel="noopener">👑 Instagram mta3ha</a>
+<a class="btn" href="https://www.instagram.com/ammyyynnnnn?fqnt=bHp3MDk3Nmswbzli&utm_source=qr" target="_blank" rel="noopener">🤍 Instagram mta3i</a>
+<p style="margin-top:36px">Enzel fi ay blasa w chouf el 9loub ✨</p>
+</main>
+<script>
+const c=document.getElementById('c'),x=c.getContext('2d'),calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+let W,H,pts=[],hearts=[],stars=[];
+function size(){const d=Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight;c.width=W*d;c.height=H*d;x.setTransform(d,0,0,d,0,0)}
+size();addEventListener('resize',size);
+for(let i=0;i<650;i++){const t=Math.random()*6.283,f=i<430?1:Math.sqrt(Math.random());
+pts.push({hx:16*Math.sin(t)**3*f,hy:-(13*Math.cos(t)-5*Math.cos(2*t)-2*Math.cos(3*t)-Math.cos(4*t))*f,x:Math.random()*W,y:Math.random()*H,p:Math.random()*6.283})}
+for(let i=0;i<70;i++)stars.push({x:Math.random(),y:Math.random(),p:Math.random()*6.283});
+function add(px,py,n){for(let i=0;i<n;i++)hearts.push({x:px,y:py,vx:(Math.random()-.5)*4,vy:-Math.random()*4-1,a:1,s:14+Math.random()*20,e:['💖','💕','❤️','🌹','✨'][Math.random()*5|0]})}
+addEventListener('pointerdown',e=>add(e.clientX,e.clientY,10));
+function draw(t){
+x.clearRect(0,0,W,H);t/=1000;
+x.fillStyle='#fff';for(const s of stars){x.globalAlpha=.3+.3*Math.sin(t*2+s.p);x.fillRect(s.x*W,s.y*H,2,2)}
+const box=document.getElementById('heart').getBoundingClientRect(),beat=calm?1:1+.07*Math.pow(Math.abs(Math.sin(t*2.2)),8),k=Math.min(box.width/36,9)*beat,cx=box.left+box.width/2,cy=box.top+box.height/2;
+x.globalAlpha=.9;
+for(const p of pts){p.x+=(cx+p.hx*k-p.x)*.06;p.y+=(cy+p.hy*k-p.y)*.06;x.fillStyle=p.p>3?'#ff4d8d':'#ffc6a8';x.beginPath();x.arc(p.x+Math.sin(t*3+p.p),p.y+Math.cos(t*3+p.p),1.8,0,6.283);x.fill()}
+if(!calm&&Math.random()<.04)add(Math.random()*W,H+20,1);
+hearts=hearts.filter(h=>h.a>0);
+for(const h of hearts){h.x+=h.vx*.6;h.y+=h.vy;h.vy*=.995;h.a-=.008;x.globalAlpha=Math.max(h.a,0);x.font=h.s+'px serif';x.fillText(h.e,h.x,h.y)}
+x.globalAlpha=1;requestAnimationFrame(draw)}
+requestAnimationFrame(draw);
+const msg='Fi wost el nes el kol, 9albi ikhtarek enti. Hedhi saf7a sghira, ama fiha 7ob kbir barcha… lik enti bark 🌹',el=document.getElementById('type'),ch=[...msg];let i=0;
+if(calm)el.textContent=msg;else(function w(){el.textContent=ch.slice(0,++i).join('');if(i<ch.length)setTimeout(w,55)})();
+document.getElementById('open').onclick=function(){const o=document.getElementById('letter').classList.toggle('open');this.textContent=o?'💝 Sakker el jweb':'💌 7ell el jweb';if(o){const r=this.getBoundingClientRect();add(W/2,r.top,40)}};
+</script>
+</body>
+</html>
